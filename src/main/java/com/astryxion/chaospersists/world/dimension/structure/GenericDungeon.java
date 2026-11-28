@@ -521,9 +521,9 @@ public class GenericDungeon {
         if (level <= 3 && rand.nextInt(3) != 1) {
             level += 3;
         }
-        for (i = -20; i < width + 4; ++i) {
-            for (j = 1; j < height + 10; ++j) {
-                for (k = -4; k < width + 4; ++k) {
+        for (i = -2; i < width + 2; ++i) {
+            for (j = 1; j < height + 3; ++j) {
+                for (k = -2; k < width + 2; ++k) {
                     this.FastSetBlock(worldLevel, cposx + i, cposy + j, cposz + k, Blocks.AIR);
                 }
             }
@@ -1367,7 +1367,7 @@ public class GenericDungeon {
         }
         net.minecraft.util.RandomSource rand = level.getRandom();
         for (i = 0; i < width; ++i) {
-            for (j = 0; j < 20; ++j) {
+            for (j = 0; j < 4; ++j) {
                 for (k = 0; k < width; ++k) {
                     this.FastSetBlock(level, cposx + i, cposy + j, cposz + k, net.minecraft.world.level.block.Blocks.AIR);
                 }
@@ -1639,9 +1639,9 @@ public class GenericDungeon {
         if (level.isClientSide()) {
             return;
         }
-        for (i = -3; i < width + 3; ++i) {
+        for (i = 0; i < width; ++i) {
             for (j = height * 2 / 3; j < height; ++j) {
-                for (k = -3; k < width + 3; ++k) {
+                for (k = 0; k < width; ++k) {
                     this.FastSetBlock(level, cposx + i, cposy + j, cposz + k, net.minecraft.world.level.block.Blocks.AIR);
                 }
             }
@@ -6404,9 +6404,9 @@ public class GenericDungeon {
         if (level <= 3 && rand.nextInt(3) != 1) {
             level += 3;
         }
-        for (i = -20; i < width + 4; ++i) {
-            for (j = 1; j < height + 10; ++j) {
-                for (k = -4; k < width + 4; ++k) {
+        for (i = -2; i < width + 2; ++i) {
+            for (j = 1; j < height + 3; ++j) {
+                for (k = -2; k < width + 2; ++k) {
                     this.FastSetBlock(worldLevel, cposx + i, cposy + j, cposz + k, Blocks.AIR);
                 }
             }

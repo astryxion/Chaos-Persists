@@ -85,13 +85,22 @@ public class LocateMarkerStructure extends Structure {
     }
 
     private static int occupiedHeight(Structure.GenerationContext context, int x, int z) {
-        return context.chunkGenerator()
-                .getFirstOccupiedHeight(
-                        x,
-                        z,
-                        Heightmap.Types.WORLD_SURFACE_WG,
-                        context.heightAccessor(),
-                        context.randomState());
+        // getFirstOccupiedHeight builds an aquifer for the queried column. Extreme chunk
+        // coordinates (far past the world border) overflow that array and crash chunk gen.
+        if (x < -30000000 || x > 30000000 || z < -30000000 || z > 30000000) {
+            return context.heightAccessor().getMinBuildHeight();
+        }
+        try {
+            return context.chunkGenerator()
+                    .getFirstOccupiedHeight(
+                            x,
+                            z,
+                            Heightmap.Types.WORLD_SURFACE_WG,
+                            context.heightAccessor(),
+                            context.randomState());
+        } catch (IndexOutOfBoundsException ex) {
+            return context.heightAccessor().getMinBuildHeight();
+        }
     }
 
     /**

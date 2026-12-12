@@ -862,25 +862,10 @@ public class Godzilla extends Monster {
         if (bid == Blocks.BEDROCK) {
             return false;
         }
-        if (bid == Blocks.OBSIDIAN) {
-            return false;
-        }
         if (bid == Blocks.SAND) {
             return false;
         }
         if (bid == Blocks.GRAVEL) {
-            return false;
-        }
-        if (bid == Blocks.IRON_BLOCK) {
-            return false;
-        }
-        if (bid == Blocks.DIAMOND_BLOCK) {
-            return false;
-        }
-        if (bid == Blocks.EMERALD_BLOCK) {
-            return false;
-        }
-        if (bid == Blocks.GOLD_BLOCK) {
             return false;
         }
         if (bid == Blocks.NETHERRACK) {

@@ -542,7 +542,8 @@ public class PitchBlack extends Monster {
                 (double) this.currentFlightTarget.getX() + 0.4,
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.4,
-                myspeed);
+                myspeed,
+                MyUtils.oreSpawnFlightSpeed(myspeed, 0.33));
         MyUtils.applyChaosFlightMovement(this);
 }
 

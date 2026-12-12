@@ -176,3 +176,13 @@ description='''${mod_description}'''
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="jeresources"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[modproperties.${mod_id}]
+    "jer_mod_plugin"="com.astryxion.chaospersists.compat.jer.ChaosJerPlugin"

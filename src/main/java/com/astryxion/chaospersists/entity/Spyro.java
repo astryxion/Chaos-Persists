@@ -929,12 +929,17 @@ public class Spyro extends TamableAnimal {
                 speed_factor = 3.5;
             }
         }
+        double horizCruise =
+                this.owner_flying == 0
+                        ? MyUtils.oreSpawnFlightSpeed(0.5, 0.15 * speed_factor)
+                        : 0.5 * speed_factor;
         MyUtils.steerChaosFlightForward(
                 this,
                 (double) this.currentFlightTarget.getX() + 0.5,
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.5,
-                speed_factor);
+                speed_factor,
+                horizCruise);
         MyUtils.applyChaosFlightMovement(this);
 }
 

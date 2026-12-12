@@ -524,6 +524,7 @@ public class TheQueen extends Monster {
                                     this.getY() + yoff,
                                     this.getZ() + xzoff * Math.cos(Math.toRadians(this.getYRot())));
                     if (ppwr instanceof PurplePower pwr) {
+                        pwr.setPurpleType(0);
                         Vec3 queenMotion = this.getDeltaMovement();
                         pwr.setDeltaMovement(
                                 queenMotion.x * 3.0, queenMotion.y * 3.0, queenMotion.z * 3.0);
@@ -918,7 +919,8 @@ public class TheQueen extends Monster {
                 (double) this.currentFlightTarget.getX() + 0.5,
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.5,
-                1.0);
+                1.0,
+                MyUtils.oreSpawnFlightSpeed(0.65, 0.35));
         if (this.getRandom().nextInt(32) == 1 && this.getHealth() < (float) this.mygetMaxHealth()) {
             this.heal(5.0f);
             if (this.player_hit_count < 10) {
@@ -1079,6 +1081,7 @@ public class TheQueen extends Monster {
             return false;
         }
         this.mood = 1;
+        this.entityData.set(MOOD, this.mood);
         if (par1DamageSource.is(DamageTypes.EXPLOSION)) {
             float s = this.getHealth();
             if ((s += par2 / 2.0f) > this.getMaxHealth()) {

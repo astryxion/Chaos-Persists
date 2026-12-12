@@ -150,6 +150,9 @@ dependencies {
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge:15.2.0.27")
     runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:15.2.0.27")
 
+    // Compile against JER's plugin API only. The mod still loads when JER is absent.
+    compileOnly fg.deobf("maven.modrinth:just-enough-resources-jer:jW52tbTk")
+
     // Dev client/server only — WAILA-style block/entity inspector (not shipped in the mod jar)
     compileOnly fg.deobf("maven.modrinth:jade:${jade_version}")
     runtimeOnly fg.deobf("maven.modrinth:jade:${jade_version}")

@@ -7,8 +7,11 @@ import java.util.List;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IIngredientManager;
 import mezz.jei.api.runtime.IJeiRuntime;
+import net.minecraftforge.fml.ModList;
+import org.apache.logging.log4j.LogManager;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
@@ -28,6 +31,20 @@ public class JeiChaosPlugin implements IModPlugin {
   @Override
   public ResourceLocation getPluginUid() {
     return new ResourceLocation(ChaosPersists.MODID, "jei");
+  }
+
+  @Override
+  public void registerRecipes(IRecipeRegistration registration) {
+    if (!ModList.get().isLoaded("jeresources")) {
+      return;
+    }
+    try {
+      Class<?> plugin = Class.forName("com.astryxion.chaospersists.compat.jer.ChaosJerPlugin");
+      plugin.getMethod("contributeRecipes", IRecipeRegistration.class).invoke(null, registration);
+    } catch (Throwable failure) {
+      LogManager.getLogger("chaospersists")
+          .warn("Could not register Chaos Persists mob drops with Just Enough Resources", failure);
+    }
   }
 
   @Override

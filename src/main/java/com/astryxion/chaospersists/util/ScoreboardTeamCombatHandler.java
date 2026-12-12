@@ -44,6 +44,14 @@ public final class ScoreboardTeamCombatHandler {
         if (!isChaosPersists(attacker) || victim == null) {
             return;
         }
+        if (victim instanceof net.minecraft.world.entity.player.Player player
+                && com.astryxion.chaospersists.compat.petting.PettingCompat.isOwnedBy(attacker, player)) {
+            event.setCanceled(true);
+            if (attacker instanceof Mob mob) {
+                mob.setTarget(null);
+            }
+            return;
+        }
         if (!MyUtils.isScoreboardAlly(attacker, victim)) {
             return;
         }

@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 public class CritterCage extends Item {
     public int cage_id = 0;
@@ -22,27 +23,25 @@ public class CritterCage extends Item {
         this.cage_id = j;
     }
 
+    private boolean isFilledCage() {
+        return ChaosPersists.CageEmpty instanceof CritterCage empty && this.cage_id != empty.cage_id;
+    }
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        level.playSound(
-                null,
-                player.getX(),
-                player.getY(),
-                player.getZ(),
-                SoundEvents.SNOWBALL_THROW,
-                SoundSource.PLAYERS,
-                0.5F,
-                0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
-        if (!level.isClientSide) {
-            EntityCage cage =
-                    new EntityCage(ChaosPersists.ENTITY_TYPE_CAGE.get(), level, player, this.cage_id);
-            cage.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.5F, 1.0F);
-            level.addFreshEntity(cage);
+        if (this.isFilledCage()) {
+            Vec3 look = player.getLookAngle();
+            this.releaseFilledCage(
+                    level,
+                    player,
+                    stack,
+                    player.getX() + look.x * 1.5,
+                    player.getY(),
+                    player.getZ() + look.z * 1.5);
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }
-        if (!player.getAbilities().instabuild) {
-            stack.shrink(1);
-        }
+        this.throwCage(level, player, stack);
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 
@@ -54,6 +53,40 @@ public class CritterCage extends Item {
             return InteractionResult.PASS;
         }
         ItemStack stack = context.getItemInHand();
+        if (this.isFilledCage()) {
+            Vec3 pos = context.getClickLocation();
+            this.releaseFilledCage(level, player, stack, pos.x, pos.y, pos.z);
+            return InteractionResult.SUCCESS;
+        }
+        this.throwCage(level, player, stack);
+        return InteractionResult.SUCCESS;
+    }
+
+    /** 1.7.10 released a filled cage in place. It was not a thrown projectile. */
+    private void releaseFilledCage(Level level, Player player, ItemStack stack, double x, double y, double z) {
+        level.playSound(
+                null,
+                x,
+                y,
+                z,
+                SoundEvents.GENERIC_EXPLODE,
+                SoundSource.NEUTRAL,
+                1.0F,
+                2.0F);
+        if (level.isClientSide) {
+            return;
+        }
+        spawnMobForCage(level, this.cage_id, x, y, z);
+        if (!player.getAbilities().instabuild) {
+            stack.shrink(1);
+            ItemStack empty = new ItemStack(ChaosPersists.CageEmpty);
+            if (!player.getInventory().add(empty)) {
+                player.drop(empty, false);
+            }
+        }
+    }
+
+    private void throwCage(Level level, Player player, ItemStack stack) {
         level.playSound(
                 null,
                 player.getX(),
@@ -72,7 +105,6 @@ public class CritterCage extends Item {
         if (!player.getAbilities().instabuild) {
             stack.shrink(1);
         }
-        return InteractionResult.SUCCESS;
     }
 
     /** Spawns the mob for the given filled cage_id at the given position. Used by EntityCage.onHit for release. */

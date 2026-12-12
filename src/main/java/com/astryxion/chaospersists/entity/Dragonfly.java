@@ -177,7 +177,8 @@ public class Dragonfly extends AmbientCreature {
                 (double) this.currentFlightTarget.getX() + 0.5,
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.5,
-                1.0);
+                1.0,
+                MyUtils.oreSpawnFlightSpeed(0.5, 0.3));
         MyUtils.applyChaosFlightMovement(this);
 }
 

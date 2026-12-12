@@ -202,7 +202,9 @@ public class ClientProxyChaos extends CommonProxyChaos {
 
         if (ChaosPersists.RockEgg instanceof ItemSpawnEgg rockEgg && rockEgg.hasSpawnEggColors()) {
             itemColors.register(
-                    (stack, tintIndex) -> tintIndex == 0 ? rockEgg.backgroundColor : rockEgg.highlightColor,
+                    (stack, tintIndex) ->
+                            net.minecraft.util.FastColor.ARGB32.opaque(
+                                    tintIndex == 0 ? rockEgg.backgroundColor : rockEgg.highlightColor),
                     rockEgg);
         }
     }

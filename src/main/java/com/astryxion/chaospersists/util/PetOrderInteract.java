@@ -25,11 +25,36 @@ import net.minecraft.world.item.UseAnim;
 public final class PetOrderInteract {
     private PetOrderInteract() {}
 
+    /** Diamond block grows a prince. It is not a sit order. */
+    public static boolean isDiamondBlock(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        if (stack.is(Items.DIAMOND_BLOCK)
+                || stack.is(net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK.asItem())) {
+            return true;
+        }
+        Item item = stack.getItem();
+        return item instanceof net.minecraft.world.item.BlockItem blockItem
+                && blockItem.getBlock() == net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK;
+    }
+
     public static boolean shouldPassItemUse(ItemStack stack, @Nullable Player player) {
         if (isExplicitOrderClick(stack, player)) {
             return false;
         }
         return hasPlayerUse(stack, player);
+    }
+
+    /**
+     * Sit orders: stick, sneak, and an empty hand on the baby prince only.
+     * The young prince and the adult mount on an empty hand.
+     */
+    public static boolean isSitOrder(ItemStack stack, @Nullable Player player, boolean emptyHandSits) {
+        if (isExplicitOrderClick(stack, player)) {
+            return true;
+        }
+        return emptyHandSits && (stack == null || stack.isEmpty());
     }
 
     public static boolean isExplicitOrderClick(ItemStack stack, @Nullable Player player) {

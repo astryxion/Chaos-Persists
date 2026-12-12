@@ -2142,7 +2142,7 @@ private static void registerAllCritterCages() {
                       Ultimate_armorstats.boot_protection
                     },
                     Ultimate_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE,
                     armorToughnessFor("ULTIMATE"));
     armorMOBZILLA =
         (EnumHelper.ArmorSpec)
@@ -2158,7 +2158,7 @@ private static void registerAllCritterCages() {
                       Mobzilla_armorstats.boot_protection
                     },
                     Mobzilla_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE,
                     armorToughnessFor("MOBZILLA"));
     armorLAVAEEL =
         (EnumHelper.ArmorSpec)
@@ -2174,7 +2174,7 @@ private static void registerAllCritterCages() {
                       LavaEel_armorstats.boot_protection
                     },
                     LavaEel_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER,
                     armorToughnessFor("LAVAEEL"));
     armorMOTHSCALE =
         (EnumHelper.ArmorSpec)
@@ -2190,7 +2190,7 @@ private static void registerAllCritterCages() {
                       MothScale_armorstats.boot_protection
                     },
                     MothScale_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER,
                     armorToughnessFor("MOTHSCALE"));
     armorEMERALD =
         (EnumHelper.ArmorSpec)
@@ -2206,7 +2206,7 @@ private static void registerAllCritterCages() {
                       Emerald_armorstats.boot_protection
                     },
                     Emerald_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_DIAMOND,
                     armorToughnessFor("EMERALD"));
     armorEXPERIENCE =
         (EnumHelper.ArmorSpec)
@@ -2222,7 +2222,7 @@ private static void registerAllCritterCages() {
                       Experience_armorstats.boot_protection
                     },
                     Experience_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_DIAMOND,
                     armorToughnessFor("EXPERIENCE"));
     armorRUBY =
         (EnumHelper.ArmorSpec)
@@ -2238,7 +2238,7 @@ private static void registerAllCritterCages() {
                       Ruby_armorstats.boot_protection
                     },
                     Ruby_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_DIAMOND,
                     armorToughnessFor("RUBY"));
     armorAMETHYST =
         (EnumHelper.ArmorSpec)
@@ -2254,7 +2254,7 @@ private static void registerAllCritterCages() {
                       Amethyst_armorstats.boot_protection
                     },
                     Amethyst_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_DIAMOND,
                     armorToughnessFor("AMETHYST"));
     armorPINK =
         (EnumHelper.ArmorSpec)
@@ -2270,7 +2270,7 @@ private static void registerAllCritterCages() {
                       Pink_armorstats.boot_protection
                     },
                     Pink_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GOLD,
                     armorToughnessFor("PINK"));
     armorTIGERSEYE =
         (EnumHelper.ArmorSpec)
@@ -2286,7 +2286,7 @@ private static void registerAllCritterCages() {
                       TigersEye_armorstats.boot_protection
                     },
                     TigersEye_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GOLD,
                     armorToughnessFor("TIGERSEYE"));
     armorPEACOCK =
         (EnumHelper.ArmorSpec)
@@ -2302,7 +2302,7 @@ private static void registerAllCritterCages() {
                       Peacock_armorstats.boot_protection
                     },
                     Peacock_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER,
                     armorToughnessFor("PEACOCK"));
     armorROYAL =
         (EnumHelper.ArmorSpec)
@@ -2318,7 +2318,7 @@ private static void registerAllCritterCages() {
                       Royal_armorstats.boot_protection
                     },
                     Royal_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE,
                     armorToughnessFor("ROYAL"));
     armorLAPIS =
         (EnumHelper.ArmorSpec)
@@ -2334,7 +2334,7 @@ private static void registerAllCritterCages() {
                       Lapis_armorstats.boot_protection
                     },
                     Lapis_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GOLD,
                     armorToughnessFor("LAPIS"));
     armorQUEEN =
         (EnumHelper.ArmorSpec)
@@ -2350,7 +2350,7 @@ private static void registerAllCritterCages() {
                       Queen_armorstats.boot_protection
                     },
                     Queen_armorstats.enchantability,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC,
+                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE,
                     armorToughnessFor("QUEEN"));
   }
 
@@ -4483,33 +4483,33 @@ private static void registerAllCritterCages() {
     SeaViperTongue = (ItemSalt) BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(MODID, "seavipertongue"));
     VortexEye = (ItemSalt) BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(MODID, "vortexeye"));
 
-    armorULTIMATE = EnumHelper.addArmorMaterial("ULTIMATE", "chaospersists", Ultimate_armorstats.durability, new int[] { Ultimate_armorstats.head_protection, Ultimate_armorstats.chest_protection, Ultimate_armorstats.leg_protection, Ultimate_armorstats.boot_protection }, Ultimate_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("ULTIMATE"));
+    armorULTIMATE = EnumHelper.addArmorMaterial("ULTIMATE", "chaospersists", Ultimate_armorstats.durability, new int[] { Ultimate_armorstats.head_protection, Ultimate_armorstats.chest_protection, Ultimate_armorstats.leg_protection, Ultimate_armorstats.boot_protection }, Ultimate_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_NETHERITE, armorToughnessFor("ULTIMATE"));
 
-    armorMOBZILLA = EnumHelper.addArmorMaterial("MOBZILLA", "chaospersists", Mobzilla_armorstats.durability, new int[] { Mobzilla_armorstats.head_protection, Mobzilla_armorstats.chest_protection, Mobzilla_armorstats.leg_protection, Mobzilla_armorstats.boot_protection }, Mobzilla_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("MOBZILLA"));
+    armorMOBZILLA = EnumHelper.addArmorMaterial("MOBZILLA", "chaospersists", Mobzilla_armorstats.durability, new int[] { Mobzilla_armorstats.head_protection, Mobzilla_armorstats.chest_protection, Mobzilla_armorstats.leg_protection, Mobzilla_armorstats.boot_protection }, Mobzilla_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_NETHERITE, armorToughnessFor("MOBZILLA"));
 
-    armorLAVAEEL = EnumHelper.addArmorMaterial("LAVAEEL", "chaospersists", LavaEel_armorstats.durability, new int[] { LavaEel_armorstats.head_protection, LavaEel_armorstats.chest_protection, LavaEel_armorstats.leg_protection, LavaEel_armorstats.boot_protection }, LavaEel_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("LAVAEEL"));
+    armorLAVAEEL = EnumHelper.addArmorMaterial("LAVAEEL", "chaospersists", LavaEel_armorstats.durability, new int[] { LavaEel_armorstats.head_protection, LavaEel_armorstats.chest_protection, LavaEel_armorstats.leg_protection, LavaEel_armorstats.boot_protection }, LavaEel_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_LEATHER, armorToughnessFor("LAVAEEL"));
 
-    armorMOTHSCALE = EnumHelper.addArmorMaterial("MOTHSCALE", "chaospersists", MothScale_armorstats.durability, new int[] { MothScale_armorstats.head_protection, MothScale_armorstats.chest_protection, MothScale_armorstats.leg_protection, MothScale_armorstats.boot_protection }, MothScale_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("MOTHSCALE"));
+    armorMOTHSCALE = EnumHelper.addArmorMaterial("MOTHSCALE", "chaospersists", MothScale_armorstats.durability, new int[] { MothScale_armorstats.head_protection, MothScale_armorstats.chest_protection, MothScale_armorstats.leg_protection, MothScale_armorstats.boot_protection }, MothScale_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_LEATHER, armorToughnessFor("MOTHSCALE"));
 
-    armorEMERALD = EnumHelper.addArmorMaterial("EMERALD", "chaospersists", Emerald_armorstats.durability, new int[] { Emerald_armorstats.head_protection, Emerald_armorstats.chest_protection, Emerald_armorstats.leg_protection, Emerald_armorstats.boot_protection }, Emerald_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("EMERALD"));
+    armorEMERALD = EnumHelper.addArmorMaterial("EMERALD", "chaospersists", Emerald_armorstats.durability, new int[] { Emerald_armorstats.head_protection, Emerald_armorstats.chest_protection, Emerald_armorstats.leg_protection, Emerald_armorstats.boot_protection }, Emerald_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_DIAMOND, armorToughnessFor("EMERALD"));
 
-    armorEXPERIENCE = EnumHelper.addArmorMaterial("EXPERIENCE", "chaospersists", Experience_armorstats.durability, new int[] { Experience_armorstats.head_protection, Experience_armorstats.chest_protection, Experience_armorstats.leg_protection, Experience_armorstats.boot_protection }, Experience_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("EXPERIENCE"));
+    armorEXPERIENCE = EnumHelper.addArmorMaterial("EXPERIENCE", "chaospersists", Experience_armorstats.durability, new int[] { Experience_armorstats.head_protection, Experience_armorstats.chest_protection, Experience_armorstats.leg_protection, Experience_armorstats.boot_protection }, Experience_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_DIAMOND, armorToughnessFor("EXPERIENCE"));
 
-    armorRUBY = EnumHelper.addArmorMaterial("RUBY", "chaospersists", Ruby_armorstats.durability, new int[] { Ruby_armorstats.head_protection, Ruby_armorstats.chest_protection, Ruby_armorstats.leg_protection, Ruby_armorstats.boot_protection }, Ruby_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("RUBY"));
+    armorRUBY = EnumHelper.addArmorMaterial("RUBY", "chaospersists", Ruby_armorstats.durability, new int[] { Ruby_armorstats.head_protection, Ruby_armorstats.chest_protection, Ruby_armorstats.leg_protection, Ruby_armorstats.boot_protection }, Ruby_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_DIAMOND, armorToughnessFor("RUBY"));
 
-    armorAMETHYST = EnumHelper.addArmorMaterial("AMETHYST", "chaospersists", Amethyst_armorstats.durability, new int[] { Amethyst_armorstats.head_protection, Amethyst_armorstats.chest_protection, Amethyst_armorstats.leg_protection, Amethyst_armorstats.boot_protection }, Amethyst_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("AMETHYST"));
+    armorAMETHYST = EnumHelper.addArmorMaterial("AMETHYST", "chaospersists", Amethyst_armorstats.durability, new int[] { Amethyst_armorstats.head_protection, Amethyst_armorstats.chest_protection, Amethyst_armorstats.leg_protection, Amethyst_armorstats.boot_protection }, Amethyst_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_DIAMOND, armorToughnessFor("AMETHYST"));
 
-    armorPINK = EnumHelper.addArmorMaterial("PINK", "chaospersists", Pink_armorstats.durability, new int[] { Pink_armorstats.head_protection, Pink_armorstats.chest_protection, Pink_armorstats.leg_protection, Pink_armorstats.boot_protection }, Pink_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("PINK"));
+    armorPINK = EnumHelper.addArmorMaterial("PINK", "chaospersists", Pink_armorstats.durability, new int[] { Pink_armorstats.head_protection, Pink_armorstats.chest_protection, Pink_armorstats.leg_protection, Pink_armorstats.boot_protection }, Pink_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GOLD, armorToughnessFor("PINK"));
 
-    armorTIGERSEYE = EnumHelper.addArmorMaterial("TIGERSEYE", "chaospersists", TigersEye_armorstats.durability, new int[] { TigersEye_armorstats.head_protection, TigersEye_armorstats.chest_protection, TigersEye_armorstats.leg_protection, TigersEye_armorstats.boot_protection }, TigersEye_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("TIGERSEYE"));
+    armorTIGERSEYE = EnumHelper.addArmorMaterial("TIGERSEYE", "chaospersists", TigersEye_armorstats.durability, new int[] { TigersEye_armorstats.head_protection, TigersEye_armorstats.chest_protection, TigersEye_armorstats.leg_protection, TigersEye_armorstats.boot_protection }, TigersEye_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GOLD, armorToughnessFor("TIGERSEYE"));
 
-    armorPEACOCK = EnumHelper.addArmorMaterial("PEACOCK", "chaospersists", Peacock_armorstats.durability, new int[] { Peacock_armorstats.head_protection, Peacock_armorstats.chest_protection, Peacock_armorstats.leg_protection, Peacock_armorstats.boot_protection }, Peacock_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("PEACOCK"));
+    armorPEACOCK = EnumHelper.addArmorMaterial("PEACOCK", "chaospersists", Peacock_armorstats.durability, new int[] { Peacock_armorstats.head_protection, Peacock_armorstats.chest_protection, Peacock_armorstats.leg_protection, Peacock_armorstats.boot_protection }, Peacock_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_LEATHER, armorToughnessFor("PEACOCK"));
 
-    armorROYAL = EnumHelper.addArmorMaterial("ROYAL", "chaospersists", Royal_armorstats.durability, new int[] { Royal_armorstats.head_protection, Royal_armorstats.chest_protection, Royal_armorstats.leg_protection, Royal_armorstats.boot_protection }, Royal_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("ROYAL"));
+    armorROYAL = EnumHelper.addArmorMaterial("ROYAL", "chaospersists", Royal_armorstats.durability, new int[] { Royal_armorstats.head_protection, Royal_armorstats.chest_protection, Royal_armorstats.leg_protection, Royal_armorstats.boot_protection }, Royal_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_NETHERITE, armorToughnessFor("ROYAL"));
 
-    armorLAPIS = EnumHelper.addArmorMaterial("LAPIS", "chaospersists", Lapis_armorstats.durability, new int[] { Lapis_armorstats.head_protection, Lapis_armorstats.chest_protection, Lapis_armorstats.leg_protection, Lapis_armorstats.boot_protection }, Lapis_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("LAPIS"));
+    armorLAPIS = EnumHelper.addArmorMaterial("LAPIS", "chaospersists", Lapis_armorstats.durability, new int[] { Lapis_armorstats.head_protection, Lapis_armorstats.chest_protection, Lapis_armorstats.leg_protection, Lapis_armorstats.boot_protection }, Lapis_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GOLD, armorToughnessFor("LAPIS"));
 
-    armorQUEEN = EnumHelper.addArmorMaterial("QUEEN", "chaospersists", Queen_armorstats.durability, new int[] { Queen_armorstats.head_protection, Queen_armorstats.chest_protection, Queen_armorstats.leg_protection, Queen_armorstats.boot_protection }, Queen_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_GENERIC, armorToughnessFor("QUEEN"));
+    armorQUEEN = EnumHelper.addArmorMaterial("QUEEN", "chaospersists", Queen_armorstats.durability, new int[] { Queen_armorstats.head_protection, Queen_armorstats.chest_protection, Queen_armorstats.leg_protection, Queen_armorstats.boot_protection }, Queen_armorstats.enchantability, SoundEvents.ARMOR_EQUIP_NETHERITE, armorToughnessFor("QUEEN"));
 
     UltimateHelmet = (ItemChaosArmor) BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(MODID, "ultimate_helmet"));
     UltimateBody = (ItemChaosArmor) BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(MODID, "ultimate_chest"));

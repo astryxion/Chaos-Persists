@@ -385,6 +385,10 @@ public final class RoyalPetFollowHelper {
         if (owner == null || pet.level() != owner.level()) {
             return false;
         }
+        if ((pet instanceof ThePrince || pet instanceof ThePrinceTeen || pet instanceof ThePrinceAdult)
+                && pet.distanceToSqr(owner) < 80.0 * 80.0) {
+            return false;
+        }
         if (pet.distanceToSqr(owner) < FLYING_CATCHUP_DIST_SQ) {
             return false;
         }

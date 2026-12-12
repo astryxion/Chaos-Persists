@@ -145,7 +145,7 @@ public class PurplePower extends LivingEntity {
             if (this.level().isClientSide() && this.level().getRandom().nextInt(4) == 1) {
                 this.level()
                         .addParticle(
-                                ParticleTypes.FIREWORK,
+                                ParticleTypes.WITCH,
                                 this.getX(),
                                 this.getY() + 1.25,
                                 this.getZ(),
@@ -388,8 +388,17 @@ public class PurplePower extends LivingEntity {
             float intended;
             if (this.getPurpleType() == 0 || this.getPurpleType() == 10) {
                 intended = e.getHealth() / 4.0f - 1.0f;
-                e.setHealth(intended);
-                var4 = e.hurt(this.damageSources().mobAttack(this), e.getMaxHealth() / 8.0f);
+                if (intended <= 0.0f) {
+                    // setHealth(0) never calls die(), so there is no death message, no
+                    // LivingDeathEvent (gravestones / corpses), and the totem never runs.
+                    var4 = e.hurt(this.damageSources().mobAttack(this), 1.0E9f);
+                    if (e.isAlive()) {
+                        intended = e.getHealth();
+                    }
+                } else {
+                    e.setHealth(intended);
+                    var4 = e.hurt(this.damageSources().mobAttack(this), e.getMaxHealth() / 8.0f);
+                }
                 if (this.getPurpleType() == 10) {
                     this.level()
                             .explode(

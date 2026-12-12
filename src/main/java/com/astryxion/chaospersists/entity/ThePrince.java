@@ -58,11 +58,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import com.astryxion.chaospersists.util.MyUtils;
 import com.astryxion.chaospersists.util.PetCombatHelper;
 import com.astryxion.chaospersists.util.PetOrderInteract;
 import com.astryxion.chaospersists.util.RoyalPetFollowHelper;
 
+@EventBusSubscriber(modid = ChaosPersists.MODID, bus = EventBusSubscriber.Bus.GAME)
 public class ThePrince extends TamableAnimal {
     @Override
     public boolean isFood(net.minecraft.world.item.ItemStack stack) {
@@ -80,6 +85,7 @@ public class ThePrince extends TamableAnimal {
     private final GenericTargetSorter targetSorter;
     public int activity = 1;
     private int owner_flying = 0;
+    private long diamondFeedTick = -1L;
     private float moveSpeed = 0.3f;
     private int syncit = 0;
     private int head1ext = 0;
@@ -244,34 +250,46 @@ public class ThePrince extends TamableAnimal {
         }
     }
 
+    public boolean feedDiamondBlock(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!PetOrderInteract.isDiamondBlock(stack)) {
+            return false;
+        }
+        if (!this.level().isClientSide) {
+            this.tame(player);
+            spawnTamingParticles(true);
+            this.level().broadcastEntityEvent(this, (byte) 7);
+            this.heal((float) this.mygetMaxHealth() - this.getHealth());
+            this.ok_to_grow = 1;
+            this.kill_count = 1000;
+            this.fed_count = 1000;
+            this.day_count = 1000;
+            this.setOrderedToSit(false);
+            this.setActivity(2);
+            this.diamondFeedTick = this.level().getGameTime();
+        }
+        if (!player.getAbilities().instabuild) {
+            stack.shrink(1);
+            if (stack.isEmpty()) {
+                player.setItemInHand(hand, ItemStack.EMPTY);
+            }
+        }
+        return true;
+    }
+
     @Override
     public InteractionResult mobInteract(Player par1EntityPlayer, InteractionHand hand) {
         ItemStack var2 = par1EntityPlayer.getItemInHand(hand);
+        if (!this.level().isClientSide && this.level().getGameTime() == this.diamondFeedTick) {
+            return InteractionResult.SUCCESS;
+        }
         if (var2.isEmpty()) {
             var2 = ItemStack.EMPTY;
         } else if (var2.getCount() <= 0) {
             par1EntityPlayer.setItemInHand(hand, ItemStack.EMPTY);
             var2 = ItemStack.EMPTY;
         }
-        if (!var2.isEmpty()
-                && var2.is(Blocks.DIAMOND_BLOCK.asItem())
-                && par1EntityPlayer.distanceToSqr(this) < 16.0) {
-            if (!this.level().isClientSide) {
-                this.tame(par1EntityPlayer);
-                spawnTamingParticles(true);
-                this.level().broadcastEntityEvent(this, (byte) 7);
-                this.heal((float) this.mygetMaxHealth() - this.getHealth());
-                this.ok_to_grow = 1;
-                this.kill_count = 1000;
-                this.fed_count = 1000;
-                this.day_count = 1000;
-            }
-            if (!par1EntityPlayer.getAbilities().instabuild) {
-                var2.shrink(1);
-                if (var2.isEmpty()) {
-                    par1EntityPlayer.setItemInHand(hand, ItemStack.EMPTY);
-                }
-            }
+        if (this.feedDiamondBlock(par1EntityPlayer, hand)) {
             return InteractionResult.SUCCESS;
         }
         if (this.isTame()
@@ -380,11 +398,9 @@ public class ThePrince extends TamableAnimal {
             return InteractionResult.SUCCESS;
         }
         if (this.isTame()
+                && this.isOwnedBy(par1EntityPlayer)
                 && par1EntityPlayer.distanceToSqr(this) < 16.0
-                && this.isOwnedBy(par1EntityPlayer)) {
-            if (PetOrderInteract.shouldPassItemUse(var2, par1EntityPlayer)) {
-                return InteractionResult.PASS;
-            }
+                && PetOrderInteract.isSitOrder(var2, par1EntityPlayer, true)) {
             if (!this.level().isClientSide) {
                 PetOrderInteract.toggleSit(par1EntityPlayer, this);
             }
@@ -677,6 +693,9 @@ public class ThePrince extends TamableAnimal {
             this.setLastHurtByMob(null);
         }
 
+        if (!this.isOrderedToSit() && !this.isInSittingPose() && this.isTame() && this.getOwner() != null) {
+            this.setActivity(2);
+        }
         if (this.activity != 2) {
             super.customServerAiStep();
         }
@@ -696,36 +715,24 @@ public class ThePrince extends TamableAnimal {
         }
 
         if (!this.isOrderedToSit() && !this.isInSittingPose()) {
-            if (this.activity == 0) {
-                this.setActivity(1);
-            }
-
-            if (this.getRandom().nextInt(100) == 1) {
-                // 1.7.10: randomly land (activity 1) even while airborne. A prior 1.20 guard
-                // required onGround while flying, so after attacking birds they never landed.
-                if (this.getRandom().nextInt(20) == 1) {
-                    this.setActivity(2);
-                } else {
+            this.owner_flying = 0;
+            if (this.isTame() && this.getOwner() instanceof Player owner) {
+                if (owner.getAbilities().flying) {
+                    this.owner_flying = 1;
+                }
+                this.setActivity(2);
+            } else {
+                if (this.activity == 0) {
                     this.setActivity(1);
                 }
-            }
-
-            this.owner_flying = 0;
-            if (this.isTame() && this.getOwner() != null) {
-                Player e = (Player) this.getOwner();
-                if (e.getAbilities().flying) {
-                    this.owner_flying = 1;
-                    this.setActivity(2);
+                if (this.getRandom().nextInt(100) == 1) {
+                    if (this.getRandom().nextInt(20) == 1) {
+                        this.setActivity(2);
+                    } else {
+                        this.setActivity(1);
+                    }
                 }
             }
-
-            if (this.activity == 1 && this.isTame() && this.getOwner() != null) {
-                LivingEntity e = this.getOwner();
-                if (this.distanceToSqr(e) > 256.0) {
-                    this.setActivity(2);
-                }
-            }
-
             this.doMovement();
         }
 
@@ -940,11 +947,13 @@ public class ThePrince extends TamableAnimal {
                 speed_factor = 3.5;
             }
         }
-        MyUtils.steerChaosFlightForward(
+        MyUtils.applyOreSpawnPrinceFlight(
                 this,
                 (double) this.currentFlightTarget.getX() + 0.5,
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.5,
+                0.5,
+                0.7,
                 speed_factor);
         MyUtils.applyChaosFlightMovement(this);
     }
@@ -1165,11 +1174,83 @@ public class ThePrince extends TamableAnimal {
             adult.setThePrinceAdultFire(fire);
         }
         if (dest instanceof TamableAnimal tame) {
-            tame.setOrderedToSit(source.isOrderedToSit() || source.isInSittingPose());
+            tame.setOrderedToSit(false);
+        }
+        if (dest instanceof ThePrince grown) {
+            grown.setActivity(2);
+        } else if (dest instanceof ThePrinceTeen grown) {
+            grown.setActivity(1);
+        } else if (dest instanceof ThePrinceAdult grown) {
+            grown.setActivity(1);
         }
         if (source.hasCustomName()) {
             dest.setCustomName(source.getCustomName());
             dest.setCustomNameVisible(source.isCustomNameVisible());
+        }
+    }
+
+    private static void mountOlderPrince(
+            PlayerInteractEvent.EntityInteractSpecific event, Player player, ItemStack stack, Entity target) {
+        if (!stack.isEmpty() || player.isShiftKeyDown()) {
+            return;
+        }
+        if (!(target instanceof ThePrinceTeen) && !(target instanceof ThePrinceAdult)) {
+            return;
+        }
+        if (event.getLevel().isClientSide()) {
+            if (target instanceof TamableAnimal animal) {
+                animal.setTame(false, false);
+                animal.setOrderedToSit(false);
+            }
+            return;
+        }
+        if (target instanceof ThePrinceTeen teen && teen.isTame() && teen.isOwnedBy(player)) {
+            teen.setOrderedToSit(false);
+            teen.setActivity(1);
+            player.startRiding(teen);
+        } else if (target instanceof ThePrinceAdult adult && adult.isTame() && adult.isOwnedBy(player)) {
+            adult.setOrderedToSit(false);
+            adult.setActivity(1);
+            player.startRiding(adult);
+        } else {
+            return;
+        }
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        event.setCanceled(true);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onDiamondBlockUse(PlayerInteractEvent.EntityInteractSpecific event) {
+        Player player = event.getEntity();
+        ItemStack stack = player.getItemInHand(event.getHand());
+        Entity target = event.getTarget();
+        if (!PetOrderInteract.isDiamondBlock(stack)) {
+            mountOlderPrince(event, player, stack, target);
+            return;
+        }
+        if (!(target instanceof ThePrince)
+                && !(target instanceof ThePrinceTeen)
+                && !(target instanceof ThePrinceAdult)) {
+            return;
+        }
+        if (event.getLevel().isClientSide()) {
+            if (target instanceof TamableAnimal animal) {
+                animal.setTame(false, false);
+                animal.setOrderedToSit(false);
+            }
+            return;
+        }
+        boolean fed = false;
+        if (target instanceof ThePrince prince) {
+            fed = prince.feedDiamondBlock(player, event.getHand());
+        } else if (target instanceof ThePrinceTeen teen) {
+            fed = teen.feedDiamondBlock(player, event.getHand());
+        } else if (target instanceof ThePrinceAdult adult) {
+            fed = adult.feedDiamondBlock(player, event.getHand());
+        }
+        if (fed) {
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
         }
     }
 

@@ -73,6 +73,12 @@ public class ModelPurplePower extends EntityModel<PurplePower> {
         float b = 0.75f;
         float c = 0.75f;
         float d = 0.55f;
+        if (p != null && p.getPurpleType() == 0) {
+            a = 0.85f;
+            b = 0.0f;
+            c = 1.0f;
+            d = 0.9f;
+        }
 
         poseStack.pushPose();
         rf1 = p.level().getRandom().nextFloat() * 360.0f;

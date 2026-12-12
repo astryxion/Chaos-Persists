@@ -134,6 +134,7 @@ public class ThePrinceTeen extends TamableAnimal implements ChaosFlyingMount {
     private int day_count = 0;
     private int is_day = 0;
     private int dismountCooldown = 0;
+    private long diamondFeedTick = -1L;
 
     public ThePrinceTeen(EntityType<? extends ThePrinceTeen> type, Level level) {
         super(type, level);
@@ -468,6 +469,11 @@ public class ThePrinceTeen extends TamableAnimal implements ChaosFlyingMount {
                     new ThunderBolt(
                             ChaosPersists.ENTITY_TYPE_THUNDER_BOLT.get(), pp, this.level());
             lb.moveTo(cx, this.getY() + yoff, cz, pp.getYRot() + 90.0f, pp.getXRot());
+            double aimX = Math.cos(Math.toRadians(pp.getYRot() + 90.0f));
+            double aimY = -Math.sin(Math.toRadians(pp.getXRot()));
+            double aimZ = Math.sin(Math.toRadians(pp.getYRot() + 90.0f));
+            float aimScale = Mth.sqrt((float) (aimX * aimX + aimZ * aimZ)) * 0.2f;
+            lb.shoot(aimX, aimY + (double) aimScale, aimZ, 1.4f, 5.0f);
             Vec3 lbdm = lb.getDeltaMovement();
             lb.setDeltaMovement(lbdm.x * 3.0, lbdm.y * 3.0, lbdm.z * 3.0);
             this.level()
@@ -819,6 +825,12 @@ public class ThePrinceTeen extends TamableAnimal implements ChaosFlyingMount {
 
     @Override
     protected void customServerAiStep() {
+        if (this.isTame()
+                && !RoyalPetFollowHelper.isStayingPut(this)
+                && this.getPassengers().isEmpty()
+                && this.dismountCooldown == 0) {
+            this.setActivity(1);
+        }
         PetCombatHelper.tickPetCombat(this);
         if (this.isTame() && !RoyalPetFollowHelper.isStayingPut(this)) {
             RoyalPetFollowHelper.syncRoyalFollow(this);
@@ -897,19 +909,17 @@ public class ThePrinceTeen extends TamableAnimal implements ChaosFlyingMount {
         }
         this.owner_flying = 0;
         if (this.isTame()
-                && this.getOwner() != null
-                && this.getPassengers().isEmpty()
-                && !RoyalPetFollowHelper.isStayingPut(this)
                 && this.getOwner() instanceof Player owner
-                && owner.getAbilities().flying) {
+                && owner.getAbilities().flying
+                && this.getPassengers().isEmpty()) {
             this.owner_flying = 1;
-            this.setActivity(1);
         }
-        if (this.getRandom().nextInt(50) == 1
-                && !RoyalPetFollowHelper.isStayingPut(this)
+        if (this.isTame() && this.getPassengers().isEmpty()) {
+            this.setActivity(1);
+        } else if (this.getRandom().nextInt(50) == 1
                 && !this.target_in_sight
                 && this.getPassengers().isEmpty()) {
-            if (this.getRandom().nextInt(15) == 1 && !this.lacksGroundSupport()) {
+            if (this.getRandom().nextInt(15) == 1) {
                 this.setActivity(1);
             } else {
                 this.setActivity(0);
@@ -1259,10 +1269,6 @@ public class ThePrinceTeen extends TamableAnimal implements ChaosFlyingMount {
             ox = e.getX();
             oy = e.getY();
             oz = e.getZ();
-            if (this.owner_flying != 0) {
-                this.currentFlightTarget = BlockPos.containing(ox, oy + 2.0, oz);
-                do_new = false;
-            }
             if (this.distanceToSqr(e) > 400.0 && !RoyalPetFollowHelper.isStayingPut(this)) {
                 toofar = true;
                 this.target_in_sight = false;
@@ -1343,10 +1349,7 @@ public class ThePrinceTeen extends TamableAnimal implements ChaosFlyingMount {
                     gox = (int) ox;
                     goy = (int) oy;
                     goz = (int) oz;
-                    if (this.isTame() && e != null && this.distanceToSqr(e) < 64.0 && this.owner_flying == 0) {
-                        zdir = this.getRandom().nextInt(5) - 2;
-                        xdir = this.getRandom().nextInt(5) - 2;
-                    } else if (this.owner_flying == 0) {
+                    if (this.owner_flying == 0) {
                         zdir = this.getRandom().nextInt(14) + 5;
                         xdir = this.getRandom().nextInt(14) + 5;
                     } else {
@@ -1396,17 +1399,17 @@ public class ThePrinceTeen extends TamableAnimal implements ChaosFlyingMount {
         speed_factor = 0.5;
         if (this.owner_flying != 0) {
             speed_factor = 1.75;
-            if (this.isTame() && this.getOwner() != null && this.distanceToSqr((e = this.getOwner())) > 49.0) {
+            if (this.isTame() && this.getOwner() != null && this.distanceToSqr(this.getOwner()) > 64.0) {
                 speed_factor = 3.5;
             }
-        } else if (has_owner && e != null && this.distanceToSqr(e) < 64.0) {
-            speed_factor = 0.35;
         }
-        MyUtils.steerChaosFlightForward(
+        MyUtils.applyOreSpawnPrinceFlight(
                 this,
                 (double) this.currentFlightTarget.getX() + 0.5,
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.5,
+                1.0,
+                1.0,
                 speed_factor);
         MyUtils.applyChaosFlightMovement(this);
     }
@@ -1455,9 +1458,39 @@ public class ThePrinceTeen extends TamableAnimal implements ChaosFlyingMount {
         return InteractionResult.sidedSuccess(this.level().isClientSide);
     }
 
+    public boolean feedDiamondBlock(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!PetOrderInteract.isDiamondBlock(stack)) {
+            return false;
+        }
+        if (!this.level().isClientSide) {
+            this.setTame(true, true);
+            this.setOwnerUUID(player.getUUID());
+            spawnTamingParticles(true);
+            this.level().broadcastEntityEvent(this, (byte) 7);
+            this.heal((float) this.mygetMaxHealth() - this.getHealth());
+            this.ok_to_grow = 1;
+            this.kill_count = 1000;
+            this.day_count = 1000;
+            this.setOrderedToSit(false);
+            this.setActivity(1);
+            this.diamondFeedTick = this.level().getGameTime();
+        }
+        if (!player.getAbilities().instabuild) {
+            stack.shrink(1);
+            if (stack.isEmpty()) {
+                player.setItemInHand(hand, ItemStack.EMPTY);
+            }
+        }
+        return true;
+    }
+
     @Override
     public InteractionResult mobInteract(Player par1EntityPlayer, InteractionHand hand) {
         ItemStack var2 = par1EntityPlayer.getItemInHand(hand);
+        if (!this.level().isClientSide && this.level().getGameTime() == this.diamondFeedTick) {
+            return InteractionResult.SUCCESS;
+        }
         if (var2.isEmpty()) {
             var2 = ItemStack.EMPTY;
         } else if (var2.getCount() <= 0) {
@@ -1470,39 +1503,24 @@ public class ThePrinceTeen extends TamableAnimal implements ChaosFlyingMount {
             }
             return InteractionResult.PASS;
         }
-        if (!var2.isEmpty()
-                && var2.is(Blocks.DIAMOND_BLOCK.asItem())
-                && par1EntityPlayer.distanceToSqr(this) < 25.0) {
-            if (!this.level().isClientSide) {
-                this.setTame(true, true);
-                this.setOwnerUUID(par1EntityPlayer.getUUID());
-                spawnTamingParticles(true);
-                this.level().broadcastEntityEvent(this, (byte) 7);
-                this.heal((float) this.mygetMaxHealth() - this.getHealth());
-                this.ok_to_grow = 1;
-                this.kill_count = 1000;
-                this.day_count = 1000;
-            }
-            if (!par1EntityPlayer.getAbilities().instabuild) {
-                var2.shrink(1);
-                if (var2.isEmpty()) {
-                    par1EntityPlayer.setItemInHand(hand, ItemStack.EMPTY);
-                }
-            }
+        if (this.feedDiamondBlock(par1EntityPlayer, hand)) {
             return InteractionResult.SUCCESS;
         }
         if (this.isTame()) {
             if (!this.isOwnedBy(par1EntityPlayer)) {
                 return super.mobInteract(par1EntityPlayer, hand);
             }
+            if (PetOrderInteract.isSitOrder(var2, par1EntityPlayer, false)
+                    && this.isPlayerWithinPrinceReach(par1EntityPlayer, 64.0, 3.0)) {
+                return this.toggleSitStay(par1EntityPlayer);
+            }
             if (var2.isEmpty()) {
-                if (this.isPlayerWithinPrinceReach(par1EntityPlayer, 25.0, 1.5)) {
-                    if (!this.level().isClientSide) {
-                        par1EntityPlayer.startRiding(this);
-                        this.setOrderedToSit(false);
-                    }
-                    return InteractionResult.sidedSuccess(this.level().isClientSide);
+                if (!this.level().isClientSide) {
+                    this.setOrderedToSit(false);
+                    this.setActivity(1);
+                    par1EntityPlayer.startRiding(this);
                 }
+                return InteractionResult.sidedSuccess(this.level().isClientSide);
             }
             if (!var2.isEmpty() && var2.is(Items.BEEF) && par1EntityPlayer.distanceToSqr(this) < 25.0) {
                 if (this.level().isClientSide) {
@@ -1614,12 +1632,6 @@ public class ThePrinceTeen extends TamableAnimal implements ChaosFlyingMount {
                     }
                 }
                 return InteractionResult.SUCCESS;
-            }
-            if (!var2.isEmpty() && this.isPlayerWithinPrinceReach(par1EntityPlayer, 64.0, 3.0)) {
-                if (PetOrderInteract.shouldPassItemUse(var2, par1EntityPlayer)) {
-                    return InteractionResult.PASS;
-                }
-                return this.toggleSitStay(par1EntityPlayer);
             }
         }
         return super.mobInteract(par1EntityPlayer, hand);

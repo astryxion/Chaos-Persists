@@ -95,6 +95,16 @@ extends ThrowableProjectile {
         }
         int empty_id = ((CritterCage)ChaosPersists.CageEmpty).cage_id;
         if (this.my_index != empty_id) {
+            this.level()
+                    .playSound(
+                            null,
+                            this.getX(),
+                            this.getY(),
+                            this.getZ(),
+                            SoundEvents.GENERIC_EXPLODE,
+                            SoundSource.NEUTRAL,
+                            1.0f,
+                            2.0f);
             if (!this.level().isClientSide) {
                 Entity ent = CritterCage.spawnMobForCage(this.level(), this.my_index, this.getX(), this.getY(), this.getZ());
                 if (ent != null) {

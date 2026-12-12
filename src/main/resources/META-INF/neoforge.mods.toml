@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="chaospersists"
-version="1.21.1-0.9.2"
+version="1.21.1-0.9.3"
 displayName="Chaos Persists"
 authors="Astryxion"
 credits="Revington2000 (initial NeoForge 1.21.1 port), Astryxion (bug fixes and continued maintenance)"
@@ -177,3 +177,13 @@ description='''Chaos Persists is a modern reimagining inspired by the classic ch
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.chaospersists]]
+    modId="jeresources"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[modproperties.chaospersists]
+    "jer_mod_plugin"="com.astryxion.chaospersists.compat.jer.ChaosJerPlugin"

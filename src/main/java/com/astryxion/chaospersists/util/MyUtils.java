@@ -228,6 +228,10 @@ public class MyUtils {
         if (attacker == null || target == null || attacker == target) {
             return attacker != null && attacker == target;
         }
+        if (target instanceof Player player
+                && com.astryxion.chaospersists.compat.petting.PettingCompat.isOwnedBy(attacker, player)) {
+            return true;
+        }
         if (isScoreboardAlly(attacker, target)) {
             return true;
         }
@@ -479,28 +483,10 @@ public class MyUtils {
             return true;
         }
         if (pet instanceof ThePrinceTeen teen) {
-            if (teen.getActivity() == 0) {
-                return false;
-            }
-            LivingEntity owner = pet.getOwner();
-            if (owner instanceof net.minecraft.world.entity.player.Player player
-                    && !player.getAbilities().flying
-                    && teen.onGround()) {
-                return false;
-            }
-            return true;
+            return teen.getActivity() != 0;
         }
         if (pet instanceof ThePrinceAdult adult) {
-            if (adult.getActivity() == 0) {
-                return false;
-            }
-            LivingEntity owner = pet.getOwner();
-            if (owner instanceof net.minecraft.world.entity.player.Player player
-                    && !player.getAbilities().flying
-                    && adult.onGround()) {
-                return false;
-            }
-            return true;
+            return adult.getActivity() != 0;
         }
         return false;
     }
@@ -508,16 +494,12 @@ public class MyUtils {
     /** Skip follow-owner teleport while a prince is flying nearby; still allow catch-up when far away. */
     public static boolean shouldPrinceSkipFollowTeleport(net.minecraft.world.entity.TamableAnimal pet, LivingEntity owner) {
         if (pet.getPassengers().isEmpty() && owner != null) {
-            if (pet instanceof ThePrince prince && prince.getActivity() == 2) {
-                return pet.distanceToSqr(owner) < 625.0;
+            if (pet instanceof ThePrince
+                    || pet instanceof ThePrinceTeen
+                    || pet instanceof ThePrinceAdult) {
+                return pet.distanceToSqr(owner) < 80.0 * 80.0;
             }
             if (pet instanceof ThePrincess princess && princess.getActivity() == 2) {
-                return pet.distanceToSqr(owner) < 625.0;
-            }
-            if (pet instanceof ThePrinceTeen teen && teen.getActivity() != 0) {
-                return pet.distanceToSqr(owner) < 625.0;
-            }
-            if (pet instanceof ThePrinceAdult adult && adult.getActivity() != 0) {
                 return pet.distanceToSqr(owner) < 625.0;
             }
             if (pet instanceof Dragon dragon && dragon.getActivity() != 0) {
@@ -592,11 +574,57 @@ public class MyUtils {
     }
 
     /**
+     * OreSpawn 1.7.10 prince flight. {@code speedFactor} only changes how fast they reach the cap.
+     * The baby caps at half a block per tick. The young prince and the adult cap at one.
+     */
+    public static void applyOreSpawnPrinceFlight(
+            LivingEntity entity,
+            double destX,
+            double destY,
+            double destZ,
+            double horizCap,
+            double vertCap,
+            double speedFactor) {
+        double dx = destX - entity.getX();
+        double dy = destY - entity.getY();
+        double dz = destZ - entity.getZ();
+        Vec3 motion = entity.getDeltaMovement();
+        double mx = motion.x + (Math.signum(dx) * horizCap - motion.x) * 0.15 * speedFactor;
+        double my = motion.y + (Math.signum(dy) * vertCap - motion.y) * 0.21 * speedFactor;
+        double mz = motion.z + (Math.signum(dz) * horizCap - motion.z) * 0.15 * speedFactor;
+        entity.setDeltaMovement(mx, my, mz);
+        float targetYaw = (float) (Math.atan2(mz, mx) * 180.0 / Math.PI) - 90.0f;
+        float yaw = entity.getYRot() + Mth.wrapDegrees(targetYaw - entity.getYRot()) / 4.0f;
+        entity.setYRot(yaw);
+        entity.yBodyRot = yaw;
+        entity.setYHeadRot(yaw);
+    }
+
+    /**
+     * Ground speed of an OreSpawn 1.7.10 signum flyer. Each axis lerped toward {@code cap} by
+     * {@code accel}, then air drag of 0.91, and both axes ran at once, so the path was the diagonal.
+     */
+    public static double oreSpawnFlightSpeed(double cap, double accel) {
+        double perAxis = cap * accel / (0.09 + 0.91 * accel);
+        return perAxis * Math.sqrt(2.0);
+    }
+
+    /**
      * Ice and Fire {@code FlightMoveHelper}: turn toward the destination, then accelerate only along
      * facing. Never strafes or reverse-thrusts — OreSpawn's bat {@code signum} + slow yaw did both.
+     * Horizontal cruise is half of {@code speedFactor} blocks per tick.
      */
     public static void steerChaosFlightForward(
             LivingEntity entity, double destX, double destY, double destZ, double speedFactor) {
+        steerChaosFlightForward(entity, destX, destY, destZ, speedFactor, 0.5 * speedFactor);
+    }
+
+    /**
+     * Same steering. {@code horizCruise} is the facing speed in blocks per tick. Climb still follows
+     * {@code speedFactor}.
+     */
+    public static void steerChaosFlightForward(
+            LivingEntity entity, double destX, double destY, double destZ, double speedFactor, double horizCruise) {
         double distX = destX - entity.getX();
         double distY = destY - entity.getY();
         double distZ = destZ - entity.getZ();
@@ -636,7 +664,6 @@ public class MyUtils {
         double forwardX = -Mth.sin(yawRad);
         double forwardZ = Mth.cos(yawRad);
 
-        double horizCruise = 0.5 * speedFactor;
         // IAF: while yaw is still catching up, drop speed so the body cannot crab sideways.
         if (Math.abs(yawErr) >= 8.0f) {
             horizCruise *= 0.25;

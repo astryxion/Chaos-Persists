@@ -60,6 +60,11 @@ public class UltimateArrow extends AbstractArrow {
      */
     @Override
     protected boolean canHitEntity(Entity target) {
+        // A fast shooter (creative flight, hoverboard, mount) stays inside the arrow and the
+        // friendly-heal path discards it. The owner is ignored until the arrow has left them.
+        if (target == this.getOwner()) {
+            return super.canHitEntity(target);
+        }
         if (ChaosPersists.ultimate_sword_pvp == 0 && FriendlyWeaponHits.isFriendlyWhenPvpOff(target)) {
             return target.canBeHitByProjectile();
         }

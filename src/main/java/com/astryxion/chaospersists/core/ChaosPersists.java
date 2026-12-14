@@ -160,6 +160,7 @@ import com.astryxion.chaospersists.client.render.RenderAnt;
 import com.astryxion.chaospersists.client.render.RenderAntRobot;
 import com.astryxion.chaospersists.client.render.RenderAttackSquid;
 import com.astryxion.chaospersists.client.render.RenderBandP;
+import com.astryxion.chaospersists.client.render.RenderThug;
 import com.astryxion.chaospersists.client.render.RenderBaryonyx;
 import com.astryxion.chaospersists.client.render.RenderBasilisk;
 import com.astryxion.chaospersists.client.render.RenderBeaver;
@@ -534,6 +535,7 @@ import com.astryxion.chaospersists.entity.Hammerhead;
 import com.astryxion.chaospersists.entity.RubberDucky;
 import com.astryxion.chaospersists.entity.ThePrinceTeen;
 import com.astryxion.chaospersists.item.BandP;
+import com.astryxion.chaospersists.entity.Thug;
 import com.astryxion.chaospersists.entity.RockBase;
 import com.astryxion.chaospersists.entity.Brutalfly;
 import com.astryxion.chaospersists.entity.Nastysaurus;
@@ -967,6 +969,8 @@ public class ChaosPersists
       () -> EntityType.Builder.<ThePrinceTeen>of(ThePrinceTeen::new, MobCategory.MONSTER).sized(0.6f, 1.8f).clientTrackingRange(64).updateInterval(1).setShouldReceiveVelocityUpdates(true).build("the_young_prince"));
   public static final RegistryObject<EntityType<BandP>> ENTITY_TYPE_CRIMINAL = ENTITY_TYPES.register("criminal",
       () -> EntityType.Builder.<BandP>of(BandP::new, MobCategory.MONSTER).sized(0.6f, 1.8f).clientTrackingRange(64).updateInterval(1).setShouldReceiveVelocityUpdates(false).build("criminal"));
+  public static final RegistryObject<EntityType<Thug>> ENTITY_TYPE_THUG = ENTITY_TYPES.register("thug",
+      () -> EntityType.Builder.<Thug>of(Thug::new, MobCategory.MONSTER).sized(0.6f, 1.8f).clientTrackingRange(64).updateInterval(1).setShouldReceiveVelocityUpdates(false).build("thug"));
   public static final RegistryObject<EntityType<RockBase>> ENTITY_TYPE_ROCK = ENTITY_TYPES.register("rock",
       () -> EntityType.Builder.<RockBase>of(RockBase::new, MobCategory.MONSTER).sized(0.25f, 0.15f).clientTrackingRange(32).updateInterval(1).setShouldReceiveVelocityUpdates(false).build("rock"));
   public static final RegistryObject<EntityType<Brutalfly>> ENTITY_TYPE_BRUTALFLY = ENTITY_TYPES.register("brutalfly",
@@ -1665,6 +1669,7 @@ private static void registerAllCritterCages() {
     ITEMS.register("egghammerhead", () -> new ItemSpawnEgg(0, 360));
     ITEMS.register("eggleon", () -> new ItemSpawnEgg(0, 358));
     ITEMS.register("eggcriminal", () -> new ItemSpawnEgg(0, 365));
+    ITEMS.register("eggthug", () -> new ItemSpawnEgg(0, 386));
     ITEMS.register("eggbrutalfly", () -> new ItemSpawnEgg(0, 367));
     ITEMS.register("eggnastysaurus", () -> new ItemSpawnEgg(0, 368));
     ITEMS.register("eggpointysaurus", () -> new ItemSpawnEgg(0, 369));
@@ -2654,6 +2659,7 @@ private static void registerAllCritterCages() {
     event.put(ENTITY_TYPE_RUBBER_DUCKY.get(), RubberDucky.createAttributes().build());
     event.put(ENTITY_TYPE_THE_YOUNG_PRINCE.get(), ThePrinceTeen.createAttributes().build());
     event.put(ENTITY_TYPE_CRIMINAL.get(), BandP.createAttributes().build());
+    event.put(ENTITY_TYPE_THUG.get(), Thug.createAttributes().build());
     event.put(ENTITY_TYPE_ROCK.get(), RockBase.createAttributes().build());
     event.put(ENTITY_TYPE_BRUTALFLY.get(), Brutalfly.createAttributes().build());
     event.put(ENTITY_TYPE_NASTYSAURUS.get(), Nastysaurus.createAttributes().build());
@@ -2710,6 +2716,7 @@ private static void registerAllCritterCages() {
     event.registerEntityRenderer(ENTITY_TYPE_CREEPING_HORROR.get(), ctx -> new RenderCreepingHorror(ctx, new ModelCreepingHorror(0.75f), 0.45f, 0.75f));
     event.registerEntityRenderer(ENTITY_TYPE_CRICKET.get(), ctx -> new RenderCricket(ctx, new ModelCricket(2.5f), 0.15f, 0.5f));
     event.registerEntityRenderer(ENTITY_TYPE_CRIMINAL.get(), ctx -> new RenderBandP(ctx, new ModelBandP(0.4f), 1.0f, 1.0f));
+    event.registerEntityRenderer(ENTITY_TYPE_THUG.get(), RenderThug::new);
     event.registerEntityRenderer(ENTITY_TYPE_CRYOLOPHOSAURUS.get(), ctx -> new RenderCryolophosaurus(ctx, new ModelCryolophosaurus(0.75f), 0.75f, 0.5f));
     event.registerEntityRenderer(ENTITY_TYPE_CRYSTAL_COW.get(), ctx -> new RenderEnchantedCow(ctx, new net.minecraft.client.model.CowModel<>(ctx.bakeLayer(net.minecraft.client.model.geom.ModelLayers.COW)), 0.7f));
     event.registerEntityRenderer(ENTITY_TYPE_DEAD_IRUKANDJI.get(), ctx -> new RenderThrowableBillboard(ctx, texDeadIruk));
@@ -2934,6 +2941,7 @@ private static void registerAllCritterCages() {
   public static int MolenoidEnable = 1;
   public static int TRexEnable = 1;
   public static int CriminalEnable = 1;
+  public static int ThugEnable = 1;
   public static int CryolophosaurusEnable = 1;
   public static int RatEnable = 1;
   public static int RatPlayerFriendly = 0;
@@ -3720,6 +3728,7 @@ private static void registerAllCritterCages() {
   public static Item HammerheadEgg;
   public static Item RubberDuckyEgg;
   public static Item CriminalEgg;
+  public static Item ThugEgg;
   public static Item BrutalflyEgg;
   public static Item NastysaurusEgg;
   public static Item PointysaurusEgg;
@@ -3860,6 +3869,7 @@ private static void registerAllCritterCages() {
   public static int MolenoidID = 0;
   public static int TRexID = 0;
   public static int BandPID = 0;
+  public static int ThugID = 0;
   public static int CryolophosaurusID = 0;
   public static int RatID = 0;
   public static int UrchinID = 0;
@@ -6607,6 +6617,9 @@ private static void registerAllCritterCages() {
     BandPID = nextEntityId++;
     EntityRegistry.registerModEntity(cpId("criminal"), BandP.class, "Criminal", BandPID, this, 64, 1, false);
 
+    ThugID = nextEntityId++;
+    EntityRegistry.registerModEntity(cpId("thug"), Thug.class, "Thug", ThugID, this, 64, 1, false);
+
     RockBaseID = nextEntityId++;
     EntityRegistry.registerModEntity(cpId("rock"), RockBase.class, "Rock", RockBaseID, this, 32, 1, false);
 
@@ -6770,6 +6783,13 @@ private static void registerAllCritterCages() {
       EntityRegistry.addSpawn(BandP.class, 20, 1, 2, MobCategory.AMBIENT, new com.astryxion.chaospersists.legacy.minecraft.world.biome.Biome[] { Biomes.PLAINS });
       EntityRegistry.addSpawn(BandP.class, 20, 1, 2, MobCategory.AMBIENT, new com.astryxion.chaospersists.legacy.minecraft.world.biome.Biome[] { Biomes.DESERT });
       EntityRegistry.addSpawn(BandP.class, 20, 1, 2, MobCategory.AMBIENT, new com.astryxion.chaospersists.legacy.minecraft.world.biome.Biome[] { Biomes.SAVANNA });
+    }
+
+    if (ThugEnable != 0) {
+      EntityRegistry.addSpawn(Thug.class, 15, 1, 3, MobCategory.AMBIENT, new com.astryxion.chaospersists.legacy.minecraft.world.biome.Biome[] { Biomes.PLAINS });
+      EntityRegistry.addSpawn(Thug.class, 15, 1, 3, MobCategory.AMBIENT, new com.astryxion.chaospersists.legacy.minecraft.world.biome.Biome[] { Biomes.DESERT });
+      EntityRegistry.addSpawn(Thug.class, 15, 1, 3, MobCategory.AMBIENT, new com.astryxion.chaospersists.legacy.minecraft.world.biome.Biome[] { Biomes.SAVANNA });
+      EntityRegistry.addSpawn(Thug.class, 12, 1, 2, MobCategory.AMBIENT, new com.astryxion.chaospersists.legacy.minecraft.world.biome.Biome[] { Biomes.FOREST });
     }
 
     if (WormEnable != 0) {
@@ -8100,6 +8120,7 @@ private static void registerAllCritterCages() {
     HammerheadEgg = (ItemSpawnEgg) BuiltInRegistries.ITEM.get(new ResourceLocation(MODID, "egghammerhead"));
     LeonEgg = (ItemSpawnEgg) BuiltInRegistries.ITEM.get(new ResourceLocation(MODID, "eggleon"));
     CriminalEgg = (ItemSpawnEgg) BuiltInRegistries.ITEM.get(new ResourceLocation(MODID, "eggcriminal"));
+    ThugEgg = (ItemSpawnEgg) BuiltInRegistries.ITEM.get(new ResourceLocation(MODID, "eggthug"));
     BrutalflyEgg = (ItemSpawnEgg) BuiltInRegistries.ITEM.get(new ResourceLocation(MODID, "eggbrutalfly"));
     NastysaurusEgg = (ItemSpawnEgg) BuiltInRegistries.ITEM.get(new ResourceLocation(MODID, "eggnastysaurus"));
     PointysaurusEgg = (ItemSpawnEgg) BuiltInRegistries.ITEM.get(new ResourceLocation(MODID, "eggpointysaurus"));
@@ -9179,6 +9200,7 @@ private static void registerAllCritterCages() {
     MolenoidEnable = config.get(mobs, "MolenoidEnable", 1).getInt();
     TRexEnable = config.get(mobs, "TRexEnable", 1).getInt();
     CriminalEnable = config.get(mobs, "CriminalEnable", 1).getInt();
+    ThugEnable = config.get(mobs, "ThugEnable", 1).getInt();
     CryolophosaurusEnable = config.get(mobs, "CryolophosaurusEnable", 1).getInt();
     RatEnable = config.get(mobs, "RatEnable", 1).getInt();
     UrchinEnable = config.get(mobs, "UrchinEnable", 1).getInt();
@@ -9343,6 +9365,7 @@ private static void registerAllCritterCages() {
     MolenoidEnable = 0;
     TRexEnable = 0;
     CriminalEnable = 0;
+    ThugEnable = 0;
     CryolophosaurusEnable = 0;
     RatEnable = 0;
     UrchinEnable = 0;

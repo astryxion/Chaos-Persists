@@ -261,7 +261,8 @@ public class Cockateil extends Animal {
                 (double) this.currentFlightTarget.getX() + 0.3,
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.3,
-                1.0);
+                1.0,
+                0.3);
         MyUtils.applyChaosFlightMovement(this);
 }
 

@@ -277,6 +277,7 @@ public class ItemSpawnEgg extends ForgeSpawnEggItem {
             case 381 -> name = "spider_driver";
             case 383 -> name = "crab";
             case 385 -> name = "rock";
+            case 386 -> name = "thug";
             default -> {
             }
         }

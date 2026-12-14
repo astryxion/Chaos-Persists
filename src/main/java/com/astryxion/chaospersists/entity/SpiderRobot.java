@@ -2,6 +2,7 @@ package com.astryxion.chaospersists.entity;
 
 import com.astryxion.chaospersists.core.ChaosPersists;
 import com.astryxion.chaospersists.core.ChaosSounds;
+import com.astryxion.chaospersists.loot.DatapackLoot;
 import com.astryxion.chaospersists.entity.RenderSpiderRobotInfo;
 import com.astryxion.chaospersists.entity.util.ChaosGroundMount;
 import com.astryxion.chaospersists.entity.util.ChaosMountGround;
@@ -1297,9 +1298,12 @@ public class SpiderRobot extends Mob implements ChaosGroundMount {
     }
 
     @Override
-    public void die(DamageSource source) {
-        super.die(source);
-        if (this.level().isClientSide) {
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
+        if (DatapackLoot.useEntityTable(this)) {
+            return;
+        }
+        if (!this.level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)
+                || !this.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
             return;
         }
         ItemStack is = null;

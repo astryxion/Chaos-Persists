@@ -1133,7 +1133,8 @@ private void dropFewItems() {
                 (double) this.currentFlightTarget.getX() + 0.3,
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.3,
-                1.0);
+                1.0,
+                0.45);
         double obstruction_factor = 0.0;
         double dx = 0.0;
         double dz = 0.0;

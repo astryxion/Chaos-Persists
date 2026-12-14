@@ -872,7 +872,7 @@ public class TheKing extends Monster {
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.5,
                 1.0,
-                MyUtils.oreSpawnFlightSpeed(0.7, 0.35));
+                0.7);
         if (this.getRandom().nextInt(30) == 1 && this.getHealth() < (float) this.mygetMaxHealth()) {
             this.heal(5.0f);
             if (this.large_unknown_detected != 0) {

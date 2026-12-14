@@ -648,6 +648,7 @@ public class ChaosConstants {
     public static final int VillagerEggItemID = 432;
     public static final int CriminalCageItemID = 433;
     public static final int CriminalEggItemID = 434;
+    public static final int ThugEggItemID = 486;
     public static final int RockItemID = 435;
     public static final int RockSmallItemID = 436;
     public static final int RockRedItemID = 437;
@@ -942,5 +943,6 @@ public class ChaosConstants {
     public static final int SpiderDriverCageIndex = 382;
     public static final int CrabEggIndex = 383;
     public static final int CrabCageIndex = 384;
+    public static final int ThugEggIndex = 386;
 }
 

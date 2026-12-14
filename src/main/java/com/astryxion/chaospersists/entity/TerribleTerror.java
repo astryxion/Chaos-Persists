@@ -409,7 +409,8 @@ public class TerribleTerror extends TamableAnimal {
                 (double) this.currentFlightTarget.getX() + 0.4,
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.4,
-                1.0);
+                1.0,
+                0.4);
         MyUtils.applyChaosFlightMovement(this);
     }
 

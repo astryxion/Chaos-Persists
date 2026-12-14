@@ -3,6 +3,7 @@ package com.astryxion.chaospersists.entity;
 import com.astryxion.chaospersists.core.ChaosPersists;
 import com.astryxion.chaospersists.core.ChaosSounds;
 import com.astryxion.chaospersists.item.ItemWrench;
+import com.astryxion.chaospersists.loot.DatapackLoot;
 import com.astryxion.chaospersists.entity.RenderSpiderRobotInfo;
 import com.astryxion.chaospersists.entity.util.ChaosGroundMount;
 import com.astryxion.chaospersists.entity.util.ChaosMountGround;
@@ -38,6 +39,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -1225,9 +1227,12 @@ public class AntRobot extends Mob implements ChaosGroundMount {
     }
 
     @Override
-    public void die(DamageSource source) {
-        super.die(source);
-        if (this.level().isClientSide) {
+    protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel serverLevel, DamageSource source, boolean recentlyHit) {
+        if (DatapackLoot.useEntityTable(this)) {
+            return;
+        }
+        if (!serverLevel.getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)
+                || !serverLevel.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
             return;
         }
         ItemStack is = null;

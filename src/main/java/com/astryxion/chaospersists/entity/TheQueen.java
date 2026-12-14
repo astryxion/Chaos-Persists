@@ -924,7 +924,7 @@ public class TheQueen extends Monster {
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.5,
                 1.0,
-                MyUtils.oreSpawnFlightSpeed(0.65, 0.35));
+                0.65);
         if (this.getRandom().nextInt(32) == 1 && this.getHealth() < (float) this.mygetMaxHealth()) {
             this.heal(5.0f);
             if (this.player_hit_count < 10) {

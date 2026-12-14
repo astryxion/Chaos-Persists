@@ -945,10 +945,11 @@ public class Dragon extends TamableAnimal implements ChaosFlyingMount {
                 && this.getPassengers().isEmpty()
                 && !this.isStayingPut()) {
             p = (Player) this.getOwner();
-            if (p.getAbilities().flying) {
+            if (MyUtils.isOwnerAirborne(p)) {
                 this.owner_flying = 1;
                 this.setActivity(1);
             }
+            RoyalPetFollowHelper.catchUpFlyingRoyal(this);
         }
         if (this.isTame()
                 && this.getOwner() != null
@@ -1529,19 +1530,20 @@ public class Dragon extends TamableAnimal implements ChaosFlyingMount {
                 obstruction_factor += 0.05;
             }
         }
-        // IAF-style steer uses 0.5*speedFactor cruise; OreSpawn felt ~1.75 baseline here.
-        speed_factor = 1.75;
+        speed_factor = 0.5;
         if (this.owner_flying != 0) {
-            speed_factor = 2.5;
+            speed_factor = 1.75;
             if (this.isTame() && this.getOwner() != null && this.distanceToSqr((e = this.getOwner())) > 49.0) {
-                speed_factor = 4.0;
+                speed_factor = 3.5;
             }
         }
-        MyUtils.steerChaosFlightForward(
+        MyUtils.applyOreSpawnPrinceFlight(
                 this,
                 (double) this.currentFlightTarget.getX() + 0.5,
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.5,
+                1.0,
+                1.0,
                 speed_factor);
         if (obstruction_factor > 0.0) {
             Vec3 steered = this.getDeltaMovement();

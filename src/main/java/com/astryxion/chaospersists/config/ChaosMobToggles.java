@@ -37,6 +37,7 @@ public final class ChaosMobToggles {
         t("CreepingHorrorEnable", 1, () -> ChaosPersists.CreepingHorrorEnable, v -> ChaosPersists.CreepingHorrorEnable = v),
         t("CricketEnable", 1, () -> ChaosPersists.CricketEnable, v -> ChaosPersists.CricketEnable = v),
         t("CriminalEnable", 1, () -> ChaosPersists.CriminalEnable, v -> ChaosPersists.CriminalEnable = v),
+        t("ThugEnable", 1, () -> ChaosPersists.ThugEnable, v -> ChaosPersists.ThugEnable = v),
         t("CryolophosaurusEnable", 1, () -> ChaosPersists.CryolophosaurusEnable, v -> ChaosPersists.CryolophosaurusEnable = v),
         t("DragonEnable", 1, () -> ChaosPersists.DragonEnable, v -> ChaosPersists.DragonEnable = v),
         t("DragonflyEnable", 1, () -> ChaosPersists.DragonflyEnable, v -> ChaosPersists.DragonflyEnable = v),

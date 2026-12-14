@@ -2,6 +2,7 @@ package com.astryxion.chaospersists.util;
 
 import com.astryxion.chaospersists.core.ChaosPersists;
 import com.astryxion.chaospersists.entity.Dragon;
+import com.astryxion.chaospersists.entity.Leon;
 import com.astryxion.chaospersists.entity.Spyro;
 import com.astryxion.chaospersists.entity.Stinky;
 import com.astryxion.chaospersists.entity.TerribleTerror;
@@ -212,17 +213,15 @@ public final class RoyalPetFollowHelper {
     }
 
     private static boolean usesAirTeleport(TamableAnimal pet) {
-        return isRoyalPet(pet) || isChaosFlyerPet(pet) || pet instanceof Dragon;
+        return isRoyalPet(pet) || isChaosFlyerPet(pet) || pet instanceof Dragon || pet instanceof Leon;
     }
 
     private static void teleportFollowingPetToPlayer(TamableAnimal pet, ServerPlayer player) {
-        if (usesAirTeleport(pet)) {
+        if (usesAirTeleport(pet) && MyUtils.isPrinceFlying(pet)) {
             teleportNearOwner(pet, player);
             return;
         }
-        if (!teleportToOwnerOnGround(pet, player)) {
-            teleportNearOwner(pet, player);
-        }
+        teleportToOwnerOnGround(pet, player);
     }
 
     public static boolean isRoyalPet(TamableAnimal pet) {
@@ -313,7 +312,7 @@ public final class RoyalPetFollowHelper {
                 if (!isChaosPersistsPet(pet)) {
                     continue;
                 }
-                if (isRoyalPet(pet) || pet instanceof Dragon || isChaosFlyerPet(pet)) {
+                if (isRoyalPet(pet) || pet instanceof Dragon || pet instanceof Leon || isChaosFlyerPet(pet)) {
                     continue;
                 }
                 if (MyUtils.usesChaosFlight(pet)) {
@@ -374,7 +373,11 @@ public final class RoyalPetFollowHelper {
                 || pet.isRemoved()
                 || !pet.isTame()
                 || isStayingPut(pet)
-                || !(isRoyalPet(pet) || pet instanceof Stinky || pet instanceof TerribleTerror)
+                || !(isRoyalPet(pet)
+                        || pet instanceof Stinky
+                        || pet instanceof TerribleTerror
+                        || pet instanceof Dragon
+                        || pet instanceof Leon)
                 || !pet.getPassengers().isEmpty()) {
             return false;
         }
@@ -385,7 +388,14 @@ public final class RoyalPetFollowHelper {
         if (owner == null || pet.level() != owner.level()) {
             return false;
         }
-        if ((pet instanceof ThePrince || pet instanceof ThePrinceTeen || pet instanceof ThePrinceAdult)
+        if (pet instanceof ThePrince && pet.distanceToSqr(owner) < 32.0 * 32.0) {
+            return false;
+        }
+        if ((pet instanceof ThePrinceTeen || pet instanceof ThePrinceAdult)
+                && pet.distanceToSqr(owner) < 60.0 * 60.0) {
+            return false;
+        }
+        if ((pet instanceof Dragon || pet instanceof Leon)
                 && pet.distanceToSqr(owner) < 80.0 * 80.0) {
             return false;
         }
@@ -515,12 +525,28 @@ public final class RoyalPetFollowHelper {
             return false;
         }
         pet.stopRiding();
-        double x = owner.getX() + (pet.getRandom().nextDouble() - 0.5) * 2.0;
-        double y = owner.getY() + 1.0;
-        double z = owner.getZ() + (pet.getRandom().nextDouble() - 0.5) * 2.0;
-        boolean moved = pet.teleportTo(dest, x, y, z, Set.of(), owner.getYRot(), pet.getXRot());
+        boolean keepFlying = MyUtils.isPrinceFlying(pet);
+        double gap = Math.max(3.0, pet.getBbWidth() * 0.6 + 2.0);
+        Entity mount = owner.getVehicle();
+        if (mount != null) {
+            gap += mount.getBbWidth() * 0.5;
+        }
+        double yawRad = Math.toRadians(owner.getYRot());
+        double x = owner.getX() + Math.sin(yawRad) * gap;
+        double y = owner.getY();
+        double z = owner.getZ() - Math.cos(yawRad) * gap;
+        boolean moved;
+        if (pet.level() != dest) {
+            moved = pet.teleportTo(dest, x, y, z, Set.of(), owner.getYRot(), pet.getXRot());
+        } else {
+            pet.moveTo(x, y, z, pet.getYRot(), pet.getXRot());
+            moved = true;
+        }
         if (moved) {
-            MyUtils.clearChaosFlight(pet);
+            pet.fallDistance = 0.0f;
+            if (!keepFlying) {
+                MyUtils.clearChaosFlight(pet);
+            }
             PathNavigation navigation = pet.getNavigation();
             if (navigation != null) {
                 navigation.stop();

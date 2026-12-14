@@ -1175,11 +1175,13 @@ public class ThePrincess extends TamableAnimal {
                 speed_factor = 3.5;
             }
         }
-        MyUtils.steerChaosFlightForward(
+        MyUtils.applyOreSpawnPrinceFlight(
                 this,
                 (double) this.currentFlightTarget.getX() + 0.5,
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.5,
+                0.5,
+                0.7,
                 speed_factor);
         MyUtils.applyChaosFlightMovement(this);
 }

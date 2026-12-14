@@ -11,6 +11,7 @@ import com.astryxion.chaospersists.util.MyEntityAIFollowOwner;
 import com.astryxion.chaospersists.util.MyEntityAIWander;
 import com.astryxion.chaospersists.util.ChaosMountHelper;
 import com.astryxion.chaospersists.util.MyUtils;
+import com.astryxion.chaospersists.util.RoyalPetFollowHelper;
 import com.astryxion.chaospersists.util.PetCombatHelper;
 import com.astryxion.chaospersists.util.PetOrderInteract;
 import com.astryxion.chaospersists.entity.util.ChaosFlyingMount;
@@ -829,10 +830,11 @@ public class Leon extends TamableAnimal implements ChaosFlyingMount {
                 && this.getOwner() != null
                 && this.getPassengers().isEmpty()) {
             p = (Player) this.getOwner();
-            if (p.getAbilities().flying) {
+            if (MyUtils.isOwnerAirborne(p)) {
                 this.owner_flying = 1;
                 this.setActivity(1);
             }
+            RoyalPetFollowHelper.catchUpFlyingRoyal(this);
         }
         if (this.isTame()
                 && this.getOwner() != null
@@ -1371,19 +1373,20 @@ public class Leon extends TamableAnimal implements ChaosFlyingMount {
                 obstruction_factor += 0.05;
             }
         }
-        // Match Dragon: IAF cruise needs a higher speedFactor than OreSpawn signum thrust.
-        speed_factor = 1.75;
+        speed_factor = 0.5;
         if (this.owner_flying != 0) {
-            speed_factor = 2.5;
+            speed_factor = 1.75;
             if (this.isTame() && this.getOwner() != null && this.distanceToSqr((e = this.getOwner())) > 49.0) {
-                speed_factor = 4.0;
+                speed_factor = 3.5;
             }
         }
-        MyUtils.steerChaosFlightForward(
+        MyUtils.applyOreSpawnPrinceFlight(
                 this,
                 (double) this.currentFlightTarget.getX() + 0.5,
                 (double) this.currentFlightTarget.getY() + 0.1,
                 (double) this.currentFlightTarget.getZ() + 0.5,
+                1.0,
+                1.0,
                 speed_factor);
         if (obstruction_factor > 0.0) {
             Vec3 steered = this.getDeltaMovement();

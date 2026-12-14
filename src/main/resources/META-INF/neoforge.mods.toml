@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="chaospersists"
-version="1.21.1-0.9.3"
+version="1.21.1-0.9.4"
 displayName="Chaos Persists"
 authors="Astryxion"
 credits="Revington2000 (initial NeoForge 1.21.1 port), Astryxion (bug fixes and continued maintenance)"

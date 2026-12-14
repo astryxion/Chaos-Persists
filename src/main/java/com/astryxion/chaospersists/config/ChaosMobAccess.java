@@ -61,6 +61,7 @@ public final class ChaosMobAccess {
         put("creeping_horror", () -> ChaosPersists.CreepingHorrorEnable);
         put("cricket", () -> ChaosPersists.CricketEnable);
         put("criminal", () -> ChaosPersists.CriminalEnable);
+        put("thug", () -> ChaosPersists.ThugEnable);
         put("cryolophosaurus", () -> ChaosPersists.CryolophosaurusEnable);
         put("dragon", () -> ChaosPersists.DragonEnable);
         put("dragonfly", () -> ChaosPersists.DragonflyEnable);

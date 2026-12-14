@@ -491,13 +491,35 @@ public class MyUtils {
         return false;
     }
 
+    /**
+     * Creative flight, or riding a chaos flyer / airborne mount. Used so escort flyers speed up
+     * when you are on a flying pet, not only when flying in creative.
+     */
+    public static boolean isOwnerAirborne(LivingEntity owner) {
+        if (owner == null) {
+            return false;
+        }
+        if (owner instanceof Player player && player.getAbilities().flying) {
+            return true;
+        }
+        Entity vehicle = owner.getVehicle();
+        if (vehicle == null) {
+            return false;
+        }
+        if (vehicle instanceof TamableAnimal tame) {
+            return isPrinceFlying(tame);
+        }
+        return !vehicle.onGround();
+    }
+
     /** Skip follow-owner teleport while a prince is flying nearby; still allow catch-up when far away. */
     public static boolean shouldPrinceSkipFollowTeleport(net.minecraft.world.entity.TamableAnimal pet, LivingEntity owner) {
         if (pet.getPassengers().isEmpty() && owner != null) {
-            if (pet instanceof ThePrince
-                    || pet instanceof ThePrinceTeen
-                    || pet instanceof ThePrinceAdult) {
-                return pet.distanceToSqr(owner) < 80.0 * 80.0;
+            if (pet instanceof ThePrince) {
+                return pet.distanceToSqr(owner) < 32.0 * 32.0;
+            }
+            if (pet instanceof ThePrinceTeen || pet instanceof ThePrinceAdult) {
+                return pet.distanceToSqr(owner) < 60.0 * 60.0;
             }
             if (pet instanceof ThePrincess princess && princess.getActivity() == 2) {
                 return pet.distanceToSqr(owner) < 625.0;

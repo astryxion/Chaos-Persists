@@ -142,6 +142,15 @@ public final class ChaosSpawnPlacements {
               SpawnPlacementTypes.IN_WATER,
               Heightmap.Types.MOTION_BLOCKING,
               ChaosSpawnPlacements::checkSubmergedWaterSpawnRules, Operation.REPLACE);
+      case "thug" ->
+          event.register(
+              (EntityType<Thug>) type,
+              SpawnPlacementTypes.ON_GROUND,
+              Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+              (entityType, level, spawnType, pos, random) ->
+                  !isSubmergedInWater(level, pos)
+                      && Thug.checkThugSpawnRules(entityType, level, spawnType, pos, random),
+              Operation.REPLACE);
       default -> {
         EntitySpawnRuleInvoker invoker = ENTITY_SPAWN_RULES.get(id);
         if (invoker != null) {

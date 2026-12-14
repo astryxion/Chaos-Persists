@@ -1,6 +1,7 @@
 package com.astryxion.chaospersists.entity;
 
 import com.astryxion.chaospersists.core.ChaosPersists;
+import com.astryxion.chaospersists.loot.DatapackLoot;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
@@ -14,6 +15,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -258,7 +260,14 @@ public class RockBase extends Mob {
     }
 
     @Override
-    public void die(DamageSource par1DamageSource) {
+    protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel serverLevel, DamageSource source, boolean recentlyHit) {
+        if (DatapackLoot.useEntityTable(this)) {
+            return;
+        }
+        if (!serverLevel.getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)
+                || !serverLevel.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+            return;
+        }
         if (this.rock_type == 1) {
             dropItemRand(ChaosPersists.MySmallRock, 1);
         }
@@ -295,7 +304,6 @@ public class RockBase extends Mob {
         if (this.rock_type == 12) {
             dropItemRand(ChaosPersists.MyCrystalTNTRock, 1);
         }
-        super.die(par1DamageSource);
     }
 
     private ItemStack dropItemRand(Item index, int par1) {

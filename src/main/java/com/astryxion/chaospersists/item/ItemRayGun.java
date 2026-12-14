@@ -41,8 +41,9 @@ public class ItemRayGun extends Item {
             double py = player.getEyeY() + look.y * spawnDist;
             double pz = player.getZ() + look.z * spawnDist;
             lb.moveTo(px, py, pz, player.getYRot(), player.getXRot());
-            double speed = 1.85;
-            lb.setDeltaMovement(look.x * speed, look.y * speed, look.z * speed);
+            // 1.7.10 EntityThrowable heading is 1.5, then ItemRayGun multiplies motion by 3.
+            lb.shoot(look.x, look.y, look.z, 1.5F, 1.0F);
+            lb.setDeltaMovement(lb.getDeltaMovement().scale(3.0));
             world.addFreshEntity(lb);
         }
         player.swing(hand);
